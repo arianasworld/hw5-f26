@@ -8,7 +8,7 @@ window.addEventListener("load", function() {
 document.querySelector("#play").addEventListener("click", function() {
 console.log("Play Video");
 video.play()
-let vol = document.querySelector("volume")
+let vol = document.querySelector("#volume")
 vol.innerHTML = video.volume * 100 + "%"
 });
 
@@ -17,4 +17,43 @@ console.log("Pause Video");
 video.pause()
 });
 var video = document.querySelector("#player1");
+
+document.querySelector("#slower").addEventListener("click", function() {
+let video = document.querySelector("#player1");
+video.playbackRate = video.playbackRate - 0.1*video.defaultPlaybackRate;
+console.log( "The speed is ", video.playbackRate);
+});
+
+document.querySelector("#faster").addEventListener("click", function() {
+let video = document.querySelector("#player1");
+video.playbackRate = video.playbackRate + 0.1*video.defaultPlaybackRate;
+console.log( "The speed is ", video.playbackRate);
+console.log(video.defaultPlaybackRate);
+});
+
+document.querySelector("#skip").addEventListener("click", function() {
+let video = document.querySelector("#player1");
+
+video.currentTime = video.currentTime+10;
+if (video.duration < video.currentTime) {
+	video.currentTime=0, video.play()
+
+}
+console.log(video.currentTime);
+});
+
+
+document.querySelector("#mute").addEventListener("click", function() {
+let video = document.querySelector("#player1");
+console.log(video.volume)
+if (video.muted == true) {
+	video.muted=false 
+	document.querySelector("#mute").innerHTML = "mute";  
+} else {
+	video.muted=true;
+	document.querySelector("#mute").innerHTML = "unmute"; 
+}
+});
+document.querySelector("#slider").addEventListenter("click", function() {
+let video = document.querySelector("#player1");
 
