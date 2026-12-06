@@ -48,10 +48,10 @@ let video = document.querySelector("#player1");
 console.log(video.volume)
 if (video.muted == true) {
 	video.muted=false 
-	document.querySelector("#mute").innerHTML = "mute";  
+	document.querySelector("#mute").innerHTML = "Mute";  
 } else {
 	video.muted=true;
-	document.querySelector("#mute").innerHTML = "unmute"; 
+	document.querySelector("#mute").innerHTML = "Unmute"; 
 }
 });
 document.querySelector("#slider").addEventListener("input", function() {
