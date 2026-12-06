@@ -54,6 +54,26 @@ if (video.muted == true) {
 	document.querySelector("#mute").innerHTML = "unmute"; 
 }
 });
-document.querySelector("#slider").addEventListenter("click", function() {
+document.querySelector("#slider").addEventListener("input", function() {
 let video = document.querySelector("#player1");
+let display = document.querySelector("#volume");
+video.volume=this.value / 100;
+display.innerHTML=video.volume*100 + "%";
+});
+
+document.querySelector("#vintage").addEventListener("click", function() {
+let video = document.querySelector("#player1");
+video.classList.add("oldSchool");
+});
+
+document.querySelector("#orig").addEventListener("click", function() {
+let video = document.querySelector("#player1");
+video.classList.remove("oldSchool");
+});
+
+
+
+
+
+
 
